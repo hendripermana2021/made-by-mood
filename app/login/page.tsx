@@ -11,6 +11,10 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
 
   const login = async () => {
+    if (!supabase) {
+      alert('Supabase is not configured. Please set your environment variables.');
+      return;
+    }
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -21,6 +25,10 @@ export default function LoginPage() {
   }
 
   const register = async () => {
+    if (!supabase) {
+      alert('Supabase is not configured. Please set your environment variables.');
+      return;
+    }
     const { error } = await supabase.auth.signUp({
       email,
       password,

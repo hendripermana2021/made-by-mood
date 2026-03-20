@@ -301,7 +301,7 @@ export default function Home() {
         </section>
 
         <footer className="rounded-2xl bg-emerald-600 p-3 text-center text-sm text-white shadow-md sm:p-4">
-          <p className="font-medium">Let's make selling food fun across Japan! 🎉 <a href="mailto:hello@made-bymood.jp" className="underline">hello@made-bymood.jp</a></p>
+          <p className="font-medium">Lets make selling food fun across Japan! 🎉 <a href="mailto:hello@made-bymood.jp" className="underline">hello@made-bymood.jp</a></p>
           <p className="mt-1 text-xs text-emerald-100">Responsive for Android + web with minimal cheerful style.</p>
         </footer>
       </div>

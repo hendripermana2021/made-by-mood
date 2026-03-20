@@ -19,11 +19,17 @@ export default function Dashboard() {
   const [price, setPrice] = useState('')
 
   const checkUser = useCallback(async () => {
+    if (!supabase) {
+      alert('Supabase config missing. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in environment.');
+      router.push('/login')
+      return
+    }
     const { data } = await supabase.auth.getUser()
     if (!data.user) router.push('/login')
   }, [router])
 
   const fetchMenus = async () => {
+    if (!supabase) return
     const { data } = await supabase.from('menus').select('*')
     setMenus(data || [])
   }
@@ -40,8 +46,11 @@ export default function Dashboard() {
 
 
   const addMenu = async () => {
+    if (!supabase) {
+      alert('Supabase is not configured.')
+      return
+    }
     const { data: userData } = await supabase.auth.getUser()
-
     await supabase.from('menus').insert([
       {
         name,
@@ -56,6 +65,7 @@ export default function Dashboard() {
   }
 
   const deleteMenu = async (id: string) => {
+    if (!supabase) return
     await supabase.from('menus').delete().eq('id', id)
     fetchMenus()
   }
